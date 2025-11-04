@@ -1,0 +1,14 @@
+<!doctype html>
+<html>
+  <body>
+    <h2>WS Market Stream</h2>
+    <pre id="out"></pre>
+    <script>
+      const out = document.getElementById('out');
+      const ws = new WebSocket("ws://localhost:8080/ws/market");
+      ws.onmessage = (e) => { out.textContent = e.data + "\n" + out.textContent; };
+      ws.onopen = () => out.textContent = "Connected\n";
+      ws.onclose = () => out.textContent = "Closed\n" + out.textContent;
+    </script>
+  </body>
+</html>
